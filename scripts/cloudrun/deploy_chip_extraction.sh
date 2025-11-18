@@ -11,10 +11,11 @@ set -euo pipefail
 #   --execute    Run the job after deployment
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PROJECT_ID="asdm"
+PROJECT_ID="asdm-399400"
 REGION="us-central1"
 JOB_NAME="chip-extraction"
-IMAGE_NAME="gcr.io/${PROJECT_ID}/${JOB_NAME}"
+REPO_NAME="cloud-run-images"
+IMAGE_NAME="${REGION}-docker.pkg.dev/${PROJECT_ID}/${REPO_NAME}/${JOB_NAME}"
 TASKS=50
 EXECUTE=false
 
@@ -49,10 +50,20 @@ echo ""
 # Build container
 echo "Building container image..."
 cd "${SCRIPT_DIR}"
+
+# Create temporary cloudbuild.yaml
+cat > /tmp/cloudbuild_chip.yaml <<YAML
+steps:
+- name: 'gcr.io/cloud-builders/docker'
+  args: ['build', '-t', '${IMAGE_NAME}', '-f', 'chip_extraction.Dockerfile', '.']
+images: ['${IMAGE_NAME}']
+YAML
+
 gcloud --configuration=asdm builds submit \
-    --tag "${IMAGE_NAME}" \
-    --file chip_extraction.Dockerfile \
+    --config /tmp/cloudbuild_chip.yaml \
     .
+
+rm /tmp/cloudbuild_chip.yaml
 
 echo ""
 echo "✓ Container image built: ${IMAGE_NAME}"

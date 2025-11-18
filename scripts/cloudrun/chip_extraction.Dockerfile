@@ -28,3 +28,11 @@ RUN chmod +x chip_extraction_job.py
 CMD ["python3", "chip_extraction_job.py"]
 
 
+
+
+
+
+
+
+
+

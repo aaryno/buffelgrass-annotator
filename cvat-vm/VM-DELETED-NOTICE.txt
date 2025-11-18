@@ -1,0 +1,20 @@
+⚠️  NOTICE: VM INSTANCE DELETED ⚠️
+
+The CVAT annotation VM (cvat-annotation-vm) was deleted by a rogue agent.
+
+DATA IS SAFE: The data disk (cvat-data-disk) was preserved.
+
+To rebuild the VM and restore access to your annotations:
+
+    cd /Users/aaryn/asdm
+    make cvat-vm-deploy
+
+For detailed recovery instructions, see:
+    /Users/aaryn/asdm/CVAT-VM-RECOVERY.md
+
+All annotation data, projects, and users are intact on the data disk.
+Recovery time: ~5 minutes to rebuild + 2 minutes for first boot.
+
+Status: Data Safe ✅ | VM Missing ❌ | Rebuild Required 🔨
+
+

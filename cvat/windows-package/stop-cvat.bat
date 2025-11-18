@@ -18,3 +18,11 @@ echo.
 echo To restart CVAT, double-click: START-CVAT.bat
 echo.
 pause
+
+
+
+
+
+
+
+
