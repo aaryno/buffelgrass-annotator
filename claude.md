@@ -20,9 +20,11 @@ Produce actionable buffelgrass distribution maps to support invasive species man
 - **gcloud Path**: `/opt/homebrew/share/google-cloud-sdk/bin/gcloud` (add to PATH or use full path in scripts)
 
 ### Model Development
-- **Platform**: GETI (Intel's computer vision platform)
+- **Platform**: PyTorch + Segmentation Models (likely skipping GETI - see note below)
 - **Task Type**: Semantic segmentation
 - **Target**: Buffelgrass (*Pennisetum ciliare*) identification
+
+**Note on GETI**: After evaluating deployment complexity (requires Kubernetes cluster, 20+ microservices, significant infrastructure overhead), we may skip GETI altogether and use standard PyTorch segmentation models instead. GETI's main benefits (active learning, low-data regime) don't apply to our workflow since we're doing batch annotation with ~1,000 chips. Simple approach: export COCO annotations from CVAT → train with `segmentation-models-pytorch` → apply to imagery. Simpler, faster, and well-suited for our use case.
 
 ## Background
 Buffelgrass is an invasive grass species that poses significant threats to native Sonoran Desert ecosystems by increasing fire frequency and intensity. Accurate mapping is critical for targeted management and eradication efforts.

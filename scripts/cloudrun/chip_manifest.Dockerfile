@@ -24,3 +24,11 @@ RUN chmod +x chip_manifest_job.py
 CMD ["python3", "chip_manifest_job.py"]
 
 
+
+
+
+
+
+
+
+

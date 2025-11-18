@@ -78,3 +78,10 @@ echo "If successful, create all remaining tasks with:"
 echo "  python3 scripts/create_all_tasks_on_vm.py"
 
 
+
+
+
+
+
+
+

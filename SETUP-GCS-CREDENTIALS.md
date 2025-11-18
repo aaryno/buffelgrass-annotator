@@ -32,3 +32,11 @@ make check-dimensions
 This will sample 20 COGs from `gs://tumamoc-2023/cogs/` and report typical dimensions.
 
 
+
+
+
+
+
+
+
+
